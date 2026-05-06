@@ -1,0 +1,96 @@
+Buổi 09: MICROSERVICES ARCHITECTURE
+Bài toán: E-Commerce Mini
+Xây dựng hệ thống bán hàng đơn giản (giống Shopee mini):
+• Người dùng mua sản phẩm
+• Tạo đơn hàng
+• Thanh toán
+❖ 5 chức năng chính
+1. Quản lý người dùng
+• Đăng ký / đăng nhập
+2. Quản lý sản phẩm
+• Xem danh sách sản phẩm
+• Thêm / sửa sản phẩm
+3. Giỏ hàng
+• Thêm / xóa sản phẩm
+4. Đặt hàng
+• Tạo đơn hàng từ giỏ
+5. Thanh toán
+• Thanh toán đơn hàng
+Yêu cầu kiến trúc:
+Áp dụng Microservices Architecture
+Nguyên tắc:
+• Mỗi domain = 1 service
+• Service có database riêng
+• Giao tiếp qua REST API
+• Không share DB
+Danh sách Microservices
+Service Chức năng
+User Service User
+Product Service Product
+Cart Service Cart
+Order Service Order
+Payment Service Payment
+Phân công 5 người
+❖ Người 1 – Frontend (ReactJS)
+UI:
+• Login/Register
+• Danh sách sản phẩm
+• Giỏ hàng
+• Checkout
+Gọi:
+• API Gateway (hoặc gọi trực tiếp service)
+❖ Người 2 – User Service
+API:
+• POST /register
+• POST /login
+• GET /users
+DB riêng:
+• users table
+❖ Người 3 – Product Service
+API:
+• GET /products
+• POST /products
+• PUT /products/{id}
+DB riêng:
+• products table
+❖ Người 4 – Cart Service
+API:
+• POST /cart/add
+• GET /cart/{userId}
+• DELETE /cart/item
+Logic:
+• Lưu cart theo user
+Không lưu product detail (chỉ productId)
+❖ Người 5 – Order + Payment Service
+Order:
+API:
+• POST /orders
+• GET /orders
+Flow:
+• Lấy cart từ Cart Service
+• Gọi Product Service để lấy giá
+• Tạo order
+Payment:
+API:
+• POST /payments
+Logic:
+• Update trạng thái order
+Triển khai trên LAN
+
+Service IP
+User 192.168.?.?:8081
+Product 192.168.?.?:8082
+Cart 192.168.?.?:8083
+Order 192.168.?.?:8084
+Frontend 192.168.?.?:3000
+User 192.168.?.?:8081
+Luồng xử lý chính
+Flow đặt hàng
+1. User login
+2. Xem sản phẩm
+3. Add to cart
+4. Checkout:
+• Cart Service → lấy cart
+• Product Service → lấy giá
+• Order Service → tạo order
+5. Payment → update trạng thái
